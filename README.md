@@ -165,6 +165,13 @@ Paste this on steam launch options :
 
 </br>
 
+> [!WARNING]
+> **GE-Proton ≥ 11-9 auto-detects HDR**, but it doesn't always work (multi-monitor
+> setups, some compositors). Always keep `PROTON_ENABLE_WAYLAND=1 %command%`,
+> and add `PROTON_ENABLE_HDR=1` on top of it if HDR doesn't show up in-game.
+
+</br>
+
 When you are in a game, check in the options if the **HDR is available** and activate it.  
 Remember to adjust your gamma to avoid an overly denatured image.
 
