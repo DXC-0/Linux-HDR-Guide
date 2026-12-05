@@ -49,23 +49,28 @@ HDR streaming is possible on Linux, but the features are still limited and requi
 <br>
 Required components are : [KDE](https://kde.org/plasma-desktop/), [Chromium](https://github.com/chromium/chromium) and [mpv](https://mpv.io/)
 
-#### ➡️ Option 1: Streaming via Chromium (Limited HDR)
+#### ➡️ Option 1: Streaming via a Chromium-based web browser (HDR supported natively)
 
-Chromium offers experimental HDR support, but it's unstable and not ideal for platforms like Netflix.
+HDR video playback landed in **Chromium 141** via the Wayland `color-management-v1`
+protocol: HDR metadata is passed straight to the compositor (KDE Plasma 6.4+),
+which handles tone mapping. The feature ships enabled by default, no flags needed, just
+a **Wayland session** on an HDR-enabled display.
+
+Supported Chromium-based browsers on Linux:
+- **Chrome / Chromium ≥ 141** (native HDR on Wayland, enabled by default)
+- **Brave, Edge, Vivaldi, Opera** (probably same support, inherited from their Chromium base)
+  (check they are rebased on ≥ 141, and run them in native Wayland mode)
+
+> [!WARNING]
+> **Firefox is not supported**: Linux HDR on Firefox is still experimental there and does not
+> work properly.
+
+Older Chromium versions needed these manual flags:
 
 ```bash
 chromium --enable-features=UseHDRTransferFunction,UseSkiaRenderer \
-         --use-gl=egl --ozone-platform=wayland
-
+         --use-gl=egl --ozone-platform=wayland 
 ```
-You can also permanently enable HDR in Chromium in the flags. Search for HDR and enable the experimental feature. (you will need to restart the browser)
-</br>
-
-⚠️ **Depending on your case:** Add or omit the `ENABLE_HDR_WSI=1` environment variable.
-
-
-[![Chrome.png](https://i.postimg.cc/bvVj73Pf/Chrome.png)](https://postimg.cc/949STPzL)
-
 
 #### ➡️ Option 2: Streaming via MPV (Recommended)
 
